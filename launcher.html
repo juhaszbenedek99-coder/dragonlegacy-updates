@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https: http: ws: wss:">
+<title>Dragonlegacy – Indító</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:850px;height:520px;overflow:hidden;background:#0c0806;font-family:Georgia,'Times New Roman',serif;color:#e8dcc0;user-select:none}
+#bg{position:absolute;inset:0;width:850px;height:520px}
+.frame{position:absolute;inset:0;border:2px solid #b8862a;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 5px #2a1a08,inset 0 0 0 7px #7a5a20,inset 0 0 60px #000;pointer-events:none;z-index:5}
+.corner{position:absolute;width:34px;height:34px;border:3px solid #ffd479;z-index:6;pointer-events:none}
+.c1{left:3px;top:3px;border-right:0;border-bottom:0}.c2{right:3px;top:3px;border-left:0;border-bottom:0}.c3{left:3px;bottom:3px;border-right:0;border-top:0}.c4{right:3px;bottom:3px;border-left:0;border-top:0}
+.top{position:absolute;left:0;right:0;top:0;height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;-webkit-app-region:drag;z-index:7}
+.top button{-webkit-app-region:no-drag;width:30px;height:24px;margin-left:6px;border:1px solid #8a6a2c;border-radius:3px;background:linear-gradient(#3a2a14,#140c04);color:#ffd479;font:bold 14px Georgia;cursor:pointer}
+.top button:hover{filter:brightness(1.4)}.top button.x:hover{background:linear-gradient(#8a2010,#3a0804)}
+.logo{position:absolute;left:40px;top:34px;z-index:4}
+.logo h1{font:700 42px Georgia;letter-spacing:4px;background:linear-gradient(180deg,#fff6c8,#ffd35a 30%,#ff8a1a 58%,#c0200a 82%,#6a0804);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 18px #ff8a2a88)}
+.logo h1 span{display:block;font-size:15px;letter-spacing:6px;margin-top:-4px}
+.logo p{font:italic 13px Georgia;color:#c8b088;margin-top:4px;text-shadow:0 1px 3px #000}
+.news{position:absolute;left:40px;top:170px;width:440px;height:250px;z-index:4;background:linear-gradient(#1c140cee,#0a0705ee);border:1px solid #8a6a2c;border-radius:4px;box-shadow:0 0 0 3px #1a1006,0 0 0 4px #5a4018,inset 0 0 24px #000;display:flex;flex-direction:column}
+.news h2{font:bold 14px Georgia;color:#ffd479;letter-spacing:1px;padding:8px 12px;border-bottom:1px solid #4a3418;background:linear-gradient(90deg,#3a2810,transparent)}
+.news .list{flex:1;overflow-y:auto;padding:8px 12px}
+.news .list::-webkit-scrollbar{width:8px}.news .list::-webkit-scrollbar-thumb{background:#6a4a1e;border-radius:4px}
+.item{margin-bottom:10px}.item b{display:block;color:#f3d890;font-size:13px}.item small{color:#8a7a5a;font-size:11px}.item p{font-size:12px;color:#d8ccb0;line-height:1.4;margin-top:2px}
+.side{position:absolute;right:40px;top:170px;width:290px;z-index:4;display:flex;flex-direction:column;gap:10px}
+.box{background:linear-gradient(#1c140cee,#0a0705ee);border:1px solid #8a6a2c;border-radius:4px;padding:10px 12px;box-shadow:0 0 0 3px #1a1006,0 0 0 4px #5a4018,inset 0 0 20px #000;font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:3px 0}.row span{color:#a89878}
+#srv b{font-size:14px}
+#play{height:92px;border:2px solid #ffe9a0;border-radius:6px;cursor:pointer;background:linear-gradient(#ffe08a,#d8982a 45%,#8a5a10 75%,#5a3a08);color:#2a1402;font:bold 21px Georgia;letter-spacing:1px;white-space:nowrap;text-shadow:0 1px 0 #ffe9a088;box-shadow:0 0 0 3px #3a2408,0 0 0 5px #b8862a,0 8px 22px #000,0 0 30px #ff9a2a55;transition:transform .1s,filter .15s;position:relative;overflow:hidden}
+#play:hover{filter:brightness(1.12);box-shadow:0 0 0 3px #3a2408,0 0 0 5px #ffd479,0 8px 22px #000,0 0 40px #ffb03aaa}
+#play:active{transform:scale(.98)}#play small{display:block;font:italic 12px Georgia;letter-spacing:0;color:#4a2a06}
+#play::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.foot{position:absolute;left:40px;right:40px;bottom:22px;z-index:4;display:flex;justify-content:space-between;font-size:11px;color:#8a7a5a}
+.foot a{color:#c9a24a;cursor:pointer;text-decoration:none}
+#upd{margin-top:8px;padding:7px 9px;border:1px solid #c9a24a;border-radius:4px;background:linear-gradient(#2a1c0a,#120c04);box-shadow:0 0 0 2px #3a2408,inset 0 0 10px #000}
+#updt{font-size:11px;color:#f3d890;min-height:15px;line-height:1.35;overflow:hidden;max-height:46px}#updp{float:right;color:#ffd479;font-weight:bold}
+#ubar{height:9px;margin-top:5px;border:1px solid #8a6a2c;border-radius:5px;background:#0a0705;overflow:hidden;box-shadow:inset 0 1px 3px #000}#ubar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7a4a0a,#ffd479,#fff4c8);box-shadow:0 0 8px #ffb03a;transition:width .35s}
+#play:disabled{filter:grayscale(.85) brightness(.6);cursor:wait;box-shadow:0 0 0 3px #3a2408}#play:disabled::after{display:none}
+.top{z-index:20!important}.top button{position:relative;z-index:21;-webkit-app-region:no-drag!important}
+#bar{height:6px;border:1px solid #5a4018;border-radius:3px;background:#0a0705;overflow:hidden;margin-top:6px}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a5a10,#ffd479);transition:width .4s}
+#flag{float:left;margin-right:6px;padding:0 5px;border-radius:3px;font-size:10px;font-weight:bold;letter-spacing:.5px;line-height:15px}
+#flag.req{background:#8a1a10;color:#ffd8c0;border:1px solid #ff6a40}#flag.opt{background:#2a4a10;color:#d8ffc0;border:1px solid #7ad040}#flag.done{background:#1a3a2a;color:#a8ffd0;border:1px solid #40c080}
+#obox{margin-top:6px;display:none}#obox .lbl{font-size:10.5px;color:#a79871;line-height:1.3;max-height:28px;overflow:hidden}#obar{height:6px;margin-top:3px;border:1px solid #4a6a2c;border-radius:4px;background:#0a0705;overflow:hidden}#obar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2a5a10,#a8f070);transition:width .35s}
+#slow{display:none;margin-top:6px;font-size:10.5px;color:#ffb070;line-height:1.35}
+#ask{position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.62)}
+#ask .dlg{width:430px;padding:18px 22px;text-align:center;background:linear-gradient(#24180c,#0c0805);border:2px solid #c9a24a;border-radius:6px;box-shadow:0 0 0 3px #2a1a08,0 0 0 5px #7a5a20,0 14px 40px #000,0 0 40px #ff9a2a33}
+#ask h3{font:bold 19px Georgia;color:#ffd479;margin-bottom:6px;text-shadow:0 2px 0 #000}#ask p{font-size:13px;color:#e8dcc0;line-height:1.45}#ask small{display:block;margin-top:8px;color:#a79871;font-size:11px}
+#ask .bt{display:flex;gap:12px;justify-content:center;margin-top:14px}#ask button{min-width:150px;height:38px;border-radius:4px;cursor:pointer;font:bold 14px Georgia}
+#askY{border:2px solid #ffe9a0;background:linear-gradient(#ffe08a,#d8982a 50%,#8a5a10);color:#2a1402}#askN{border:1px solid #8a6a2c;background:linear-gradient(#3a2a14,#140c04);color:#ffd479}
+#pre{display:none;margin-top:6px;width:100%;height:26px;border:1px solid #8a6a2c;border-radius:4px;background:linear-gradient(#3a2a14,#140c04);color:#ffd479;font:bold 11px Georgia;letter-spacing:1px;cursor:pointer}#pre.on{border-color:#7ad040;color:#c8ffa0}
+.side{top:150px!important;gap:8px!important}#play{height:76px!important}.box{padding:8px 11px!important}.row{margin:1px 0!important}
+</style>
+</head>
+<body>
+<canvas id="bg" width="850" height="520"></canvas>
+<div class="frame"></div><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+<div class="top"><button id="min" title="Kis méret">–</button><button id="cls" class="x" title="Bezárás">✕</button></div>
+<div class="logo"><h1>DRAGONLEGACY<span>v2.4 · SHADOWREALMS</span></h1><p>Az Árnyékvilág krónikái</p></div>
+<div class="news"><h2>⚜ Frissítési hírek</h2><div class="list">
+ <div class="item"><b>v2.4.0 – Új indító</b><small>Legfrissebb frissítés</small><p>Kétszintű letöltés: először csak a szükséges adatok (utána már indítható a játék), a festett pályák és képek a háttérben töltődnek. MB-os töltőcsík sebességgel, „Új verzió érhető el – letöltöd?” ablak, „Játék előre letöltése” gomb, lassú kapcsolat jelzése, sérült letöltés ellenőrzése.</p></div>
+ <div class="item"><b>v2.3.0 – Grafikai tuning</b><small>Korábbi frissítés</small><p>Színes dinamikus fények, pályánkénti parázs/spóra/hó, boss-rúnakör, látványosabb kritikus ütések és szörnyhalál, alacsony életerő jelzés, /szettek parancs.</p></div>
+ <div class="item"><b>v2.2.3 – Cardhun, festett ikonok, Véramfórák</b><small>Korábbi frissítés</small><p>8 új szett, 24 tárgy saját festett ikonokkal: Árnyhadúr/Éjidéző (Q1), Vérhold (Q2, +300% sebzés képesség után), Fagytrón (Q3, jégnova), Smaragdkripta (Q4, dupla Tűzgolyó/Hasítás). Új festett ikonok, 3D-s nagyítás, bossmechanikák, festett birodalom-pályák.</p></div>
+ <div class="item"><b>v2.0.1 – Kamera, célpont, talajnyomok</b><small>Korábbi frissítés</small><p>Lágy kamerakövetés, amely a kurzor felé előrenéz. Célpont-kijelző a szörny nevével, szintjével, típusával és negatív hatásaival. A meteor, a földrengés, a jégnóva és a villám 20 mp-ig látható nyomot hagy. Új minimap-ikonok, [F] interakció, ESC rendszermenü mentéssel.</p></div>
+ <div class="item"><b>v2.0 – Dragonlegacy: Shadowrealms &amp; Parallel Worlds</b><small>Korábbi frissítés</small><p>A játék új neve Dragonlegacy! Új, izzó arany-vörös logó. A betöltőképernyő már nem akadhat el: százalékot mutat, 5 mp után megjelenik az „Indítás” gomb, 15 mp után magától továbblép. A mentéseid megmaradnak.</p></div>
+ <div class="item"><b>v1.18.3 – Indító-javítás</b><small>Korábbi frissítés</small><p>Javítva: az indító egyes gépeken „Frissítés ellenőrzése…” állapotban megakadt. Ha a videókártya miatt nem rajzol, a kliens magától újraindul szoftveres módban.</p></div>
+ <div class="item"><b>v1.18 – Automatikus frissítés</b><small>Korábbi frissítés</small><p>A kliens indításkor magától letölti a legújabb játékverziót a szerverről – többé nem kell új .exe-t letölteni. Offline is indul a legutóbbi verzióval. Javítva: Kis méret / Bezárás gombok.</p></div>
+ <div class="item"><b>v1.17.1 – /legjobb parancs</b><small>Korábbi frissítés</small><p>Új parancs: /legjobb (vagy /mindenlegjobb) – max szint, Q7 szett + endgame szett + Örök Vadász ékszerek, minden érték platina, minden foglalatban 9-es királyi kő, a legerősebb őrző 20. szinten, Pokoli hátas és a legjobb esszencia.</p></div>
+ <div class="item"><b>v1.17 – Festett hősök</b><small>Korábbi frissítés</small><p>A harcos (Sárkánylovag) és a mágus (Lángidéző) új, festett megjelenést kapott 8 iránnyal, mozgó lábakkal, köpennyel és ütés-animációval. A többi játékos is így látszik. A Beállításokban visszaváltható a régi karakterre.</p></div>
+ <div class="item"><b>v1.16 – Nagyobb Királydomb, többszintes pályák</b><small>Korábbi frissítés</small><p>A főváros közel háromszor akkora: új Kereskedőnegyed piactérrel és szökőkúttal, Folyóparti negyed hidakkal, emelt Nemesi tér lépcsőkkel. A pályákon lávafolyók, patakok, jégmezők és szakadékok vannak fahidakkal, és lépcsős emelvények – a lövedékek átrepülnek felettük, gyalog csak a hidakon lehet átkelni.</p></div>
+ <div class="item"><b>v1.15 – Élő játékospiac</b><small>Korábbi frissítés</small><p>Orsolyánál (Aukciósház) valódi piac: a játékosok tárgyait vásárolhatod meg, és a sajátjaidat eladhatod aranyért vagy kristályért – a pénz akkor is jóváíródik, ha épp nem vagy online. Szűrés típus szerint, rendezés ár/ritkaság/szint szerint, saját ár megadása, 48 órás hirdetések.</p></div>
+ <div class="item"><b>v1.14 – Kereskedés, barátlista, chat-csatornák</b><small>Korábbi frissítés</small><p>Jobb klikk egy játékosra: felszerelés, csapatba hívás, kereskedés, barát, suttogás. Kétoldalas csereablak tárgyakkal, arannyal és kristállyal (zárolás + megerősítés). Barátlista online-állapottal. Chat: Zóna / Világ (gomb a chat mellett), suttogás: /w név üzenet, válasz: /r. A játékosok feje felett életerőcsík.</p></div>
+ <div class="item"><b>v1.13.2 – Nem kell Árnykulcs</b><small>Korábbi frissítés</small><p>A Köztes Világ birodalmaiba kulcs nélkül, ingyen be lehet lépni (55. szinttől). A lehulló Árnykulcsok helyett Árnytöredék esik.</p></div>
+ <div class="item"><b>v1.13.1 – Nagyobb táska és raktár</b><small>Korábbi frissítés</small><p>Egy táska- és raktároldal most 15 soros (105 hely), görgethető. Bővítésenként +105 hely, a táska legfeljebb 525, a raktár 630 helyig nő. A meglévő tárgyaid megmaradnak.</p></div>
+ <div class="item"><b>v1.13 – Új világ: 30 zóna, 6 régió, obeliszkes világtérkép</b><small>Korábbi frissítés</small><p>Teljesen új világtérkép (M → 🌍): négy kontinens, 30 kék obeliszk, útvonalak, hajózás, Köztes Világ-nézet. 10 új terület (Ködös Mocsár, Viharos Kikötő, Elsüllyedt Óváros, a teljes Jégkorona-hegység, Vérhold Erdő, Árnyboszorkány Labirintusa), új havas/mocsári/tengerparti tájak és szörnyek, új boss: Fagyúrnő. Új nehézség: Vérontás. Zónanév-szalag belépéskor. Új parancsok: /zona, /zonak, /regio, /obeliszkek, /koztes, /nehezseg, /bosskapu, /tisztit, /ujratolt, /felfed.</p></div>
+ <div class="item"><b>v1.12.1 – Új ikonok: bájital, hátas, hazatérés</b><small>Korábbi frissítés</small><p>A Q (életerő-bájital), R (hátas) és B (hazatérés) gombok festett ikont kaptak.</p></div>
+ <div class="item"><b>v1.12 – Új portálok, képesség-ikonok és effektek, új Event ablak</b><small>Korábbi frissítés</small><p>Teljesen új, animált portálok (kőív, rúnakör, forgó örvény). A mágus képességei festett ikonokat kaptak, a tűzgolyó, jéglövedék és meteor látványosabb lett. Az Események ablak új: banner, hátralévő idő, haladássáv jutalom-ikonokkal, feladatok és jutalmak. Mindkettő visszakapcsolható a Beállításokban.</p></div>
+ <div class="item"><b>v1.11 – Csatabérlet, őrzőfejlesztés, küldetésnyíl</b><small>Korábbi frissítés</small><p>Új ⚔ Csatabérlet 40 szinttel (ingyenes és prémium sáv). Az őrzők 20 szintig fejleszthetők, 5 új őrző. Arany nyíl és minimap-csillag mutatja a küldetés célját. A földön heverő tárgyak már nem torzulnak.</p></div>
+ <div class="item"><b>v1.10 – Vérláda, Szerencse-kocka, ritkább zsákmány</b><small>Korábbi frissítés</small><p>Boss után Vérláda jelenik meg 30 mp-es időzítővel – Vér-esszenciával nyitható. Új Szerencse-kocka: tárgyra használva az értékek Arany/Platina minőségre ugorhatnak. Kék és lila tárgyak ritkábban esnek, egyedi 0,1%. Zsoldos csak 55. szinttől, 100 000 aranyért.</p></div>
+ <div class="item"><b>v1.9.7 – Visszakerültek a régi portálok</b><small>Korábbi frissítés</small><p>A portálok és kapuk újra a megszokott kinézettel jelennek meg. A festett tárgyikonok maradtak.</p></div>
+ <div class="item"><b>v1.9.6 – Új portálok</b><small>Korábbi frissítés</small><p>Minden portál és kapu festett kőívet kapott, forgó örvénnyel. A színe jelzi a célt: kék – új terület, arany – visszaút/kincses terem, vörös – boss-kapu vagy zárt kapu, lila – kazamaták.</p></div>
+ <div class="item"><b>v1.9.5 – Még több tárgyikon</b><small>Korábbi frissítés</small><p>Festett ikont kaptak a vállvértek, varázskönyvek és fegyverdíszek is, és sok új változat jött a többi tárgyhoz (kardok, botok, sisakok, köpenyek, gyűrűk, amulettek).</p></div>
+ <div class="item"><b>v1.9.4 – Új, festett tárgyikonok</b><small>Korábbi frissítés</small><p>A fegyverek, sisakok, páncélok, kesztyűk, csizmák, gyűrűk, amulettek, övek, pajzsok és köpenyek festett ikont kaptak, a ritkaság színes kerettel látszik.</p></div>
+ <div class="item"><b>v1.9.3 – Visszakerült a régi Királydomb</b><small>Korábbi frissítés</small><p>A festett házak kikerültek, a város újra a megszokott épületekkel jelenik meg. A sétáló NPC-k továbbra sincsenek benne.</p></div>
+ <div class="item"><b>v1.9.2 – Ősi Q7 szettek</b><small>Korábbi frissítés</small><p>Két új egyedi szett esik a szörnyekből. <b>Ősi Lángidéző (mágus)</b> – 4 darabra: Meteorzápor +300% sebzés. <b>Ősi Csatamester (harcos)</b> – 4 darabra: Csatamámor – bármely képesség után 5 mp-ig +250% ütéssebzés és +60% támadási sebesség.</p></div>
+ <div class="item"><b>v1.9.1 – Látod a csapattársak varázslatait</b><small>Korábbi frissítés</small><p>Közös kazamatában és zónában most már látszanak a társaid képességei: tűzgolyók, jégsugarak, villámok, robbanások, csapások – nem csak az, hogy a szörny meghal.</p></div>
+ <div class="item"><b>v1.9 – Az új Királydomb</b><small>Korábbi frissítés</small><p>A város festett, részletes épületeket kapott: favázas házak, várfal tornyokkal és kapuval északon, piaci standok, kutak, szekerek, zászlók, szobrok és fák. A háttérben sétáló NPC-k eltűntek. A Beállításokban („Város megjelenése”) visszaváltható a régi városra.</p></div>
+ <div class="item"><b>v1.8 – Élő szörnyek, nehezebb Köztes Világ</b><small>Korábbi frissítés</small><p>A festett szörnyek lépkednek, csapkodnak a szárnyukkal, támadáskor előrelendülnek (2D és 3D). Új mágus-képesség: Jéglövedék. Ritkább, értékesebb zsákmány, sokkal nehezebb Pokoli fokozatok, több TP a szintlépéshez. /ujszornyek – Bestiárium.</p></div>
+ <div class="item"><b>v1.7 – Festett szörnyek</b><small>Korábbi frissítés</small><p>Kézzel festett hatású szörnyek: élőhalott lovagok, lángoló pokoldémonok szárnyakkal, árnyvarázslók és páncélos óriáspókok – négy irányból, 2D-ben és 3D-ben is.</p></div>
+ <div class="item"><b>v1.6 – Realisztikus látvány</b><small>Korábbi frissítés</small><p>Új, komorabb látványstílus: fakóbb színek, sötétebb kazamaták, koszos kőpadló, filmszemcse és vérfoltok a harcok után. A Beállításokban visszaváltható a Klasszikus stílusra.</p></div>
+ <div class="item"><b>v1.5 – Nyílt zónák</b><small>Korábbi frissítés</small><p>Aki ugyanarra a területre és nehézségre lép be, ugyanott találkozik – csapat és csapatvezető nélkül is. A kapukon mindenki maga megy át, a szabad területeken a szörnyek újraéledenek. A többi játékos neve 3D-ben is látszik.</p></div>
+ <div class="item"><b>v1.4 – Új szörnyek és nagyobb vidékek</b><small>Korábbi frissítés</small><p>Részletesebb, félelmetesebb szörnyek (csontvázak, démonok, farkasok, új óriáspókok), látványos bajnok-aurák koronával. A szabad területek jóval nagyobbak lettek: több tisztás, rejtett ösvények kincsesládákkal, oltárok és szétüthető urnák. A portáloknál nehézségenként látszik a várható zsákmány.</p></div>
+ <div class="item"><b>v1.3 – Saját játékszerver</b><small>Korábbi frissítés</small><p>A Sárkányvér mostantól saját szerveren is futhat: a közös kazamaták szörnyeit a szerver irányítja, így senkinek a gépe nem „házigazda”, és a csapatvezető kilépése után is folytathatjátok. A launcher a játékszerver állapotát is mutatja.</p></div>
+ <div class="item"><b>v1.2 – Csapat és közös farmolás</b><small>Korábbi frissítés</small><p>Hívd meg a barátaidat a 🌐 online-listából (max. 4 fő)! Ha a csapatvezető kazamatába lép, senkit nem ránt magával: a városból a „Csatlakozás” gombbal bármikor utánamehettek. Közös ellenfelek, mindenkinek saját zsákmány és TP, csapat-chat: /p üzenet.</p></div>
+ <div class="item"><b>v1.1 – Online városok</b><small>Korábbi frissítés</small><p>Királydombban, Árnyudvaron és Hollófészekben már látjátok egymást: felszerelés, hátas, név és cím, valós időben. Közös 🌐 chat, online-lista és mások felszerelésének megtekintése.</p></div>
+ <div class="item"><b>v1.0 – Köztes Világok, Supabase Felhőmentés és 55-ös Szint</b><small>Korábbi frissítés</small><p>Felhőalapú fiók és automatikus mentés: karaktereid bármelyik gépről elérhetők. A Köztes Világ kapui 55. szinttől nyílnak, hat nehézséggel Fájdalmastól Pokoli III-ig.</p></div>
+ <div class="item"><b>Többfázisú főellenségek</b><small>Harc</small><p>Ignar, Kaelis, Morthar és Dravan három fázisban harcol, piros veszélyzónákkal, lélekszívással és forgó árnysugárral.</p></div>
+ <div class="item"><b>Árnyudvar, az Árnyékváros</b><small>Világ</small><p>Tágas terek, díszes kapu-emelvények előnézeti képekkel, új kovács, ékszerész, alkimista és raktár.</p></div>
+ <div class="item"><b>Csuklós 3D modellek és élő környezet</b><small>Grafika</small><p>Új karakter-, hátas- és szörnymodellek, távoli háttér, talajköd és fénynyalábok.</p></div>
+</div></div>
+<div class="side">
+ <div class="box"><div class="row"><span>Szerver:</span><b id="srv">ellenőrzés…</b></div><div class="row"><span>Játékszerver:</span><b id="gsv">–</b></div><div class="row"><span>Kliens verzió:</span><b id="ver">–</b></div><div class="row"><span>Mentés:</span><b id="sav">–</b></div><div id="bar" style="display:none"><i id="bari"></i></div><div id="upd"><div id="updt"><span id="updp">0%</span><span id="flag" class="req">SZÜKSÉGES</span><span id="updm">Frissítés ellenőrzése…</span></div><div id="ubar"><i id="ubari"></i></div><div id="obox"><div class="lbl" id="olbl">Optimális adatok a háttérben…</div><div id="obar"><i id="obari"></i></div></div><div id="slow">Az internetkapcsolatod a szerverrel lassú vagy nem elég stabil. Javasoljuk, hogy a játék adatait töltsd le teljesen, hogy a játékélmény teljes legyen.</div><button id="pre" title="Megvárja, amíg minden játékadat (pl. a festett pályák) letöltődik, és csak utána indítja a játékot. Nem kötelező: a játék a háttérben is letölti őket.">JÁTÉK ELŐRE LETÖLTÉSE</button></div></div>
+ <button id="play" disabled>PLAY DRAGONLEGACY<small style="display:block;font-size:12px;letter-spacing:3px;color:#4a2004;margin-top:2px">JÁTÉK INDÍTÁSA</small><small id="plays">Frissítés folyamatban…</small></button>
+</div>
+<div id="ask"><div class="dlg"><h3>Új verzió érhető el</h3><p id="askt">Letöltöd most?</p><div class="bt"><button id="askY">Letöltés</button><button id="askN">Később</button></div><small id="askc">10 mp múlva magától elkezdődik.</small></div></div>
+<div class="foot"><span>© Dragonlegacy</span><span>Indítás: Enter · Kilépés: Esc</span></div>
+<script>
+try{window.sv&&window.sv.alive&&window.sv.alive();}catch(e){}
+window.addEventListener('error',e=>{try{const m=document.getElementById('updm');if(m)m.textContent='Hiba: '+(e.message||e);document.getElementById('play').disabled=false;}catch(_){}});
+// --- vezérlés
+const sv=window.sv||{start(){location.href='index.html';},minimize(){},quit(){window.close();},info:async()=>({version:'1.0.0',configured:false})};
+document.getElementById('min').onclick=()=>sv.minimize();document.getElementById('cls').onclick=()=>sv.quit();
+let started=false,ready=false;const PLAY=document.getElementById('play');
+function setReady(){if(ready)return;ready=true;PLAY.disabled=false;document.getElementById('plays').textContent='teljes képernyő · F11: ablakos mód';try{refreshPlay();}catch(e){}}
+let preAll=false,optOk=true,askTmr=null;const $=id=>document.getElementById(id);
+function showAsk(a){const box=$('ask');if(!a){box.style.display='none';clearInterval(askTmr);askTmr=null;return;}if(box.style.display==='flex')return;box.style.display='flex';$('askt').textContent=`Új verzió: v${a.version}`+(a.mb?` · ${a.mb} MB`:'')+'. Letöltöd most? Ha később töltöd le, a jelenlegi verzióval indul a játék.';let n=a.secs|0;$('askc').textContent=n+' mp múlva magától elkezdődik.';askTmr=setInterval(()=>{n--;$('askc').textContent=Math.max(0,n)+' mp múlva magától elkezdődik.';if(n<=0){clearInterval(askTmr);}},1000);}
+$('askY').onclick=()=>{showAsk(null);sv.answer&&sv.answer(true);};$('askN').onclick=()=>{showAsk(null);sv.answer&&sv.answer(false);};
+$('pre').onclick=()=>{preAll=!preAll;$('pre').classList.toggle('on',preAll);$('pre').textContent=preAll?'✓ ELŐTÖLTÉS BEKAPCSOLVA':'JÁTÉK ELŐRE LETÖLTÉSE';sv.preloadAll&&sv.preloadAll();refreshPlay();};
+function refreshPlay(){if(!ready)return;const wait=preAll&&!optOk;PLAY.disabled=wait;$('plays').textContent=wait?'Játékadatok letöltése…':'teljes képernyő · F11: ablakos mód';}
+function showUpd(u){if(!u)return;showAsk(u.state==='ask'?u.ask:null);document.getElementById('updm').textContent=u.msg||'';
+ const fl=$('flag');if(u.state==='download'){fl.className='req';fl.textContent='SZÜKSÉGES';}else if(u.ready){fl.className='done';fl.textContent='KÉSZ';}else{fl.className='req';fl.textContent='SZÜKSÉGES';}
+ $('slow').style.display=u.slow?'block':'none';
+ if(u.opt){const o=u.opt;const fin=o.ok!==undefined;optOk=fin;$('obox').style.display='block';$('pre').style.display=fin?'none':'block';const pc=o.total?Math.min(100,Math.round(100*o.done/o.total)):(fin?100:30);$('obari').style.width=pc+'%';
+  $('olbl').innerHTML='<span id="flag2" style="color:#a8f070;font-weight:bold">OPTIMÁLIS</span> · '+(fin?(o.ok?'Minden játékadat betöltve. A játék most már bármikor indítható.':'Néhány játékadatot nem lehetett letölteni – a játék ettől még gond nélkül indul.'):`Játékadatok előkészítése… ${o.mbDone||'0'} MB`+(o.mbTotal?` / ${o.mbTotal} MB`:'')+' – a játék eközben bármikor indítható.');refreshPlay();}document.getElementById('updp').textContent=(u.pct|0)+'%';document.getElementById('ubari').style.width=(u.pct|0)+'%';
+ if(u.version)document.getElementById('ver').textContent='v'+u.version;
+ if(Array.isArray(u.changelog)&&u.changelog.length&&!document.getElementById('cl')){const L=document.querySelector('.news .list'),d=document.createElement('div');d.className='item';d.id='cl';d.innerHTML='<b></b><small>Letöltött frissítés</small><p></p>';d.querySelector('b').textContent='v'+(u.version||'')+' – újdonságok';d.querySelector('p').innerHTML=u.changelog.map(x=>'• '+String(x).replace(/[<>&]/g,'')).join('<br>');L.prepend(d);}
+ if(u.ready)setReady();window.__busy=(u.state==='ask'||u.state==='download');}
+if(sv.onUpdate)sv.onUpdate(showUpd);if(sv.update)sv.update().then(showUpd).catch(()=>{});else setReady();
+setTimeout(()=>{if(!ready&&!(window.__busy)){document.getElementById('updm').textContent='A frissítőszerver nem válaszol – indítható a helyi verzió';setReady();}},3500);
+const go=()=>{if(started||!ready||PLAY.disabled)return;started=true;setTimeout(()=>sv.start(),200);};
+document.getElementById('play').onclick=go;window.addEventListener('keydown',e=>{if(e.key==='Enter')go();if(e.key==='Escape')sv.quit();});
+(async()=>{const srv=document.getElementById('srv');try{const info=await sv.info();if(!document.getElementById('ver').textContent.startsWith('v'))document.getElementById('ver').textContent='v'+(info.version||'1.0.0');
+  if(!info.configured){srv.textContent='Nincs beállítva 🟡';srv.title='Az index.html elején add meg a SUPABASE_URL és SUPABASE_ANON_KEY értékét. Addig Vendég módban játszhatsz.';document.getElementById('sav').textContent='helyi (Vendég mód)';return;}
+  document.getElementById('sav').textContent='☁ felhő + helyi';document.getElementById('bari').style.width='40%';
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);const r=await fetch(info.url.replace(/\/$/,'')+'/auth/v1/health',{headers:{apikey:info.key},signal:ctl.signal});
+  srv.textContent=r.ok?'Online 🟢':'Hiba ('+r.status+') 🟠';document.getElementById('bari').style.width='70%';
+  const gsv=document.getElementById('gsv');if(!info.gameServer){gsv.textContent='nincs (Supabase Realtime)';gsv.title='Saját játékszerver: az index.html elején a GAME_SERVER_URL beállításával.';}
+  else{gsv.textContent='ellenőrzés…';try{const c2=new AbortController();setTimeout(()=>c2.abort(),5000);const q=await fetch(info.gameServer.replace(/^ws/,'http').replace(/\/$/,'')+'/status',{signal:c2.signal});const j=await q.json();gsv.textContent=`Online 🟢 · ${j.online|0} játékos`;gsv.title=String(j.name||'');}catch(e){gsv.textContent='Nem elérhető 🔴';gsv.title='A saját játékszerver most nem válaszol – a városok és a csapatjáték addig nem működnek.';}}
+  document.getElementById('bari').style.width='85%';}
+ catch(e){srv.textContent='Offline 🔴';srv.title='A felhőszerver nem érhető el – Vendég módban továbbra is játszhatsz.';}})();
+
+// --- háttér-animáció (ha hibát dob, a vezérlés akkor is működik)
+// --- háttér: hegyek, sárkány-sziluett, parázs
+const c=document.getElementById('bg'),g=c.getContext('2d')||{},W=850,H=520;let t=0;const emb=[];for(let i=0;i<70;i++)emb.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*2+.6,v:Math.random()*.5+.2,p:Math.random()*9});
+function sky(){const s=g.createLinearGradient(0,0,0,H);s.addColorStop(0,'#1a0a04');s.addColorStop(.55,'#3a1406');s.addColorStop(1,'#080402');g.fillStyle=s;g.fillRect(0,0,W,H);
+ const m=g.createRadialGradient(640,120,0,640,120,260);m.addColorStop(0,'rgba(255,150,60,.55)');m.addColorStop(.3,'rgba(255,90,20,.18)');m.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=m;g.fillRect(0,0,W,H);g.fillStyle='rgba(255,190,110,.9)';g.beginPath();g.arc(640,120,38,0,Math.PI*2);g.fill();}
+function ridge(base,amp,col,seed){g.fillStyle=col;g.beginPath();g.moveTo(0,H);let r=seed;for(let x=0;x<=W+20;x+=20){r=(r*9301+49297)%233280;g.lineTo(x,base-(r/233280)*amp);}g.lineTo(W,H);g.closePath();g.fill();}
+function dragon(x,y,s,f){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='rgba(10,4,2,.85)';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-40,-10-f*20,-90,-40-f*30);g.quadraticCurveTo(-60,-12,-30,4);g.quadraticCurveTo(-10,6,0,0);g.moveTo(0,0);g.quadraticCurveTo(40,-10-f*20,90,-40-f*30);g.quadraticCurveTo(60,-12,30,4);g.quadraticCurveTo(10,6,0,0);g.fill();
+ g.beginPath();g.ellipse(0,2,22,7,0,0,Math.PI*2);g.fill();g.beginPath();g.moveTo(18,0);g.lineTo(40,-6);g.lineTo(44,-2);g.lineTo(22,4);g.fill();g.beginPath();g.moveTo(-18,2);g.quadraticCurveTo(-50,10,-70,2);g.lineTo(-20,6);g.fill();g.restore();}
+function frame(){try{t+=.016;sky();ridge(330,120,'#1e0c06',7);dragon(560+Math.sin(t*.3)*40,150+Math.sin(t*.7)*10,.9,Math.sin(t*3)*.5+.5);ridge(400,90,'#120604',13);ridge(460,60,'#070302',29);
+ const l=g.createLinearGradient(0,H-80,0,H);l.addColorStop(0,'rgba(255,80,10,0)');l.addColorStop(1,`rgba(255,80,10,${.18+.05*Math.sin(t*2)})`);g.fillStyle=l;g.fillRect(0,H-80,W,80);
+ for(const e of emb){e.y-=e.v;e.x+=Math.sin(t+e.p)*.3;if(e.y<-5){e.y=H+5;e.x=Math.random()*W;}g.fillStyle=`rgba(255,${150+Math.floor(Math.sin(t*3+e.p)*60)},60,${.5+.4*Math.sin(t*2+e.p)})`;g.fillRect(e.x,e.y,e.s,e.s);}
+ const v=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,W*.7);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.7)');g.fillStyle=v;g.fillRect(0,H*0,W,H);}catch(e){return;}requestAnimationFrame(frame);}
+try{frame();}catch(e){console.warn('háttér',e);}
+</script>
+</body>
+</html>
